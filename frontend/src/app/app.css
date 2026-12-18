@@ -1,0 +1,27 @@
+.topbar {
+  background: #1b2330;
+  color: #fff;
+  padding: 16px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar h1 { margin: 0; font-size: 20px; }
+.topbar nav { display: flex; gap: 10px; }
+
+.topbar nav button {
+  background: transparent;
+  color: #e2e8f0;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.topbar nav button.activo,
+.topbar nav button:hover {
+  background: #3b6ef6;
+  color: #fff;
+}

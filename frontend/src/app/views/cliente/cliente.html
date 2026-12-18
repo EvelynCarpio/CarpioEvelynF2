@@ -1,0 +1,181 @@
+<div class="alerta" [ngClass]="tipoAlerta" *ngIf="mensaje">{{ mensaje }}</div>
+<main class="contenedor">
+  <div class="alerta" *ngIf="mensaje">{{ mensaje }}</div>
+
+  <!-- CLIENTES -->
+  <section *ngIf="eventoService.tab() === 'clientes'">
+    <h2>{{ nuevoCliente.cliente_id ? 'Editar cliente' : 'Nuevo cliente' }}</h2>
+    <form (ngSubmit)="guardarCliente()" class="formulario">
+      <div class="fila-2">
+        <div class="campo">
+          <label>Nombre *</label>
+          <input type="text" [(ngModel)]="nuevoCliente.nombre" name="cli_nombre" required>
+        </div>
+        <div class="campo">
+          <label>Apellido *</label>
+          <input type="text" [(ngModel)]="nuevoCliente.apellido" name="cli_apellido" required>
+        </div>
+      </div>
+      <div class="fila-2">
+        <div class="campo">
+          <label>Teléfono</label>
+          <input type="text" [(ngModel)]="nuevoCliente.telefono" name="cli_tel" required>
+        </div>
+        <div class="campo">
+          <label>Correo *</label>
+          <input type="email" [(ngModel)]="nuevoCliente.email" name="cli_email" required>
+        </div>
+      </div>
+      <div class="acciones-form">
+        <button type="submit" class="btn-azul">{{ nuevoCliente.cliente_id ? 'Actualizar' : 'Guardar' }}</button>
+        <button type="button" class="btn-gris" *ngIf="nuevoCliente.cliente_id" (click)="cancelarCliente()">Cancelar</button>
+      </div>
+    </form>
+
+    <h2>Listado de clientes</h2>
+    <table class="tabla-clara">
+      <thead>
+        <tr>
+          
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Teléfono</th>
+          <th>Correo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of clientes">
+         
+          <td>{{ c.nombre }}</td>
+          <td>{{ c.apellido }}</td>
+          <td>{{ c.telefono }}</td>
+          <td>{{ c.email }}</td>
+          <td>
+            <button class="btn-amarillo" (click)="editarCliente(c)">Editar</button>
+            <button class="btn-rojo" (click)="eliminarCliente(c.cliente_id)">Eliminar</button>
+          </td>
+        </tr>
+        <tr *ngIf="clientes.length === 0">
+          <td colspan="6" class="vacio">No hay clientes registrados</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- EVENTOS -->
+  <section *ngIf="eventoService.tab() === 'eventos'">
+    <h2>{{ nuevoEvento.evento_id ? 'Editar evento' : 'Nuevo evento' }}</h2>
+    <form (ngSubmit)="guardarEvento()" class="formulario">
+      <div class="campo">
+        <label>Nombre del evento *</label>
+        <input type="text" [(ngModel)]="nuevoEvento.nombre" name="ev_nombre" required>
+      </div>
+      <div class="campo">
+        <label>Descripción</label>
+        <input type="text" [(ngModel)]="nuevoEvento.descripcion" name="ev_desc">
+      </div>
+      <div class="fila-2">
+        <div class="campo">
+          <label>Fecha *</label>
+          <input type="date" [(ngModel)]="nuevoEvento.fecha" name="ev_fecha" required>
+        </div>
+        <div class="campo">
+          <label>Ubicación *</label>
+          <input type="text" [(ngModel)]="nuevoEvento.ubicacion" name="ev_ubicacion" required>
+        </div>
+      </div>
+      <div class="acciones-form">
+        <button type="submit" class="btn-azul">{{ nuevoEvento.evento_id ? 'Actualizar' : 'Guardar' }}</button>
+        <button type="button" class="btn-gris" *ngIf="nuevoEvento.evento_id" (click)="cancelarEvento()">Cancelar</button>
+      </div>
+    </form>
+
+    <h2>Listado de eventos</h2>
+    <table class="tabla-clara">
+      <thead>
+        <tr>
+          <th>Evento</th>
+          <th>Descripción</th>
+          <th>Fecha</th>
+          <th>Ubicación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of eventos">
+          <td>{{ e.nombre }}</td>
+          <td>{{ e.descripcion }}</td>
+          <td>{{ e.fecha }}</td>
+          <td>{{ e.ubicacion }}</td>
+          <td>
+            <button class="btn-amarillo" (click)="editarEvento(e)">Editar</button>
+            <button class="btn-rojo" (click)="eliminarEvento(e.evento_id)">Eliminar</button>
+          </td>
+        </tr>
+        <tr *ngIf="eventos.length === 0">
+          <td colspan="6" class="vacio">No hay eventos registrados</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+
+  <section *ngIf="eventoService.tab() === 'reservaciones'">
+    <h2>{{ nuevaReservacion.reservacion_id ? 'Editar reservación' : 'Nueva reservación' }}</h2>
+    <form (ngSubmit)="guardarReservacion()" class="formulario">
+      <div class="fila-2">
+        <div class="campo">
+          <label>Evento *</label>
+          <select [(ngModel)]="nuevaReservacion.evento_id" name="res_evento" required>
+            <option value="">-- Seleccione un evento --</option>
+            <option *ngFor="let e of eventos" [value]="e.evento_id">{{ e.nombre }} ({{ e.fecha }})</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label>Cliente *</label>
+          <select [(ngModel)]="nuevaReservacion.cliente_id" name="res_cliente" required>
+            <option value="">-- Seleccione un cliente --</option>
+            <option *ngFor="let c of clientes" [value]="c.cliente_id">{{ c.nombre }} {{ c.apellido }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="acciones-form">
+        <button type="submit" class="btn-azul">{{ nuevaReservacion.reservacion_id ? 'Actualizar' : 'Guardar' }}</button>
+        <button type="button" class="btn-gris" *ngIf="nuevaReservacion.reservacion_id" (click)="cancelarReservacion()">Cancelar</button>
+      </div>
+    </form>
+
+    <h2>Listado de reservaciones</h2>
+    <table class="tabla-oscura">
+      <thead>
+        <tr>
+          <th>Evento</th>
+          <th>Fecha</th>
+          <th>Ubicación</th>
+          <th>Cliente</th>
+          <th>Correo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of reservaciones">
+          <td>{{ r.evento }}</td>
+          <td>{{ r.fecha_evento }}</td>
+          <td>{{ r.ubicacion }}</td>
+          <td>{{ r.cliente }}</td>
+          <td>{{ r.email }}</td>
+          <td class="acciones-fila">
+            <button class="btn-amarillo" (click)="editarReservacion(r)">Editar</button>
+            <button class="btn-rojo" (click)="eliminarReservacion(r.reservacion_id)">Eliminar</button>
+          </td>
+        </tr>
+        <tr *ngIf="reservaciones.length === 0">
+          <td colspan="7" class="vacio">No hay reservaciones registradas</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button class="btn-azul" style="margin-top: 12px;" (click)="exportarPDF()">Imprimir Reporte PDF</button>
+  </section>
+</main>

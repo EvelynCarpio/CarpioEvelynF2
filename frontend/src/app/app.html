@@ -1,0 +1,10 @@
+<header class="topbar">
+  <h1>Sistema de Reservación de Eventos</h1>
+  <nav>
+    <button [class.activo]="eventoService.tab() === 'clientes'" (click)="eventoService.tab.set('clientes')">Clientes</button>
+    <button [class.activo]="eventoService.tab() === 'eventos'" (click)="eventoService.tab.set('eventos')">Eventos</button>
+    <button [class.activo]="eventoService.tab() === 'reservaciones'" (click)="eventoService.tab.set('reservaciones')">Reservaciones</button>
+  </nav>
+</header>
+
+<router-outlet></router-outlet>
